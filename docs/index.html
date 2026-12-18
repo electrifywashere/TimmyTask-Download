@@ -52,7 +52,13 @@
 
     New-Item -ItemType Directory -Path $dir -Force | Out-Null
     try {
-        Invoke-WebRequest -Uri $url -UseBasicParsing -OutFile $tmp
+        if (Get-Command curl.exe -ErrorAction SilentlyContinue) {
+            curl.exe --fail --location --show-error --silent --connect-timeout 30 --max-time 300 --output $tmp $url
+            if ($LASTEXITCODE -ne 0) { throw 'TimmyTask download failed.' }
+        } else {
+            $ProgressPreference = 'SilentlyContinue'
+            Invoke-WebRequest -Uri $url -UseBasicParsing -OutFile $tmp
+        }
         if ((Get-FileHash -LiteralPath $tmp -Algorithm SHA256).Hash -ne $expected) {
             throw 'TimmyTask download failed its SHA-256 integrity check.'
         }
