@@ -1,16 +1,40 @@
-﻿# TimmyTask
+# ReplayArc
 
-Free portable Windows keyboard and mouse automation, with the original compact animated toolbar.
+ReplayArc is a portable Windows keyboard and mouse recorder for supervised, authorised desktop automation. It is free and open source under the MIT licence.
 
-**[Download TimmyTask.exe and view the comparison](https://electrifywashere.github.io/TimmyTask-Download/)**
+## Download
 
-- Record and replay keyboard and mouse actions.
-- Adjustable speed, repeats, global hotkeys, and a five-recording queue.
-- Compressed recordings and supported TinyTask legacy recording import.
-- No separate installer or Python installation.
+The Windows x64 build is in [downloads/ReplayArc.exe](downloads/ReplayArc.exe). Save it and check the [SHA-256 checksum](downloads/SHA256SUMS.txt) before running it. The executable is unsigned and Windows may show a publisher warning. A checksum verifies file integrity, not publisher identity or safety.
 
-The portable executable contains the third-party licence notices. See [usage terms](LICENSE.txt), [third-party notices](docs/THIRD_PARTY_NOTICES.txt), and [benchmark methodology](docs/BENCHMARK.md).
+## Features
 
-Freeware, not open source; no source code is included in this public distribution repository. The app is independent of TinyTask and Microsoft. Benchmarks are selected same-machine results, not a universal ranking.
+- Record and replay keyboard, mouse and wheel actions.
+- Arrange up to five recordings in a playlist.
+- Set playback speed, repeat counts and global shortcuts.
+- Stop playback with the configured emergency key.
+- Save and load recordings in supported formats, including compact and JSON formats.
+- Export a standalone macro executable with integrity verification.
 
-Windows may show a publisher warning for the unsigned EXE. Verify the checksum before running the app.
+Recordings can contain sensitive input. Review them before sharing and avoid recording passwords. Only automate software and systems you are authorised to use. Some protected or elevated applications may reject synthetic input.
+
+## Build on Windows
+
+Install Zig 0.15.2, then run PowerShell from this directory:
+
+```powershell
+.\build.ps1 -ZigPath "C:\path\to\zig.exe"
+```
+
+The executable is written to `build\ReplayArc.exe`. To also compile the test runner:
+
+```powershell
+.\build.ps1 -ZigPath "C:\path\to\zig.exe" -WithTests
+```
+
+The test runner supports `--self-test <report-path>`. Tests generate synthetic files in `qa-native`. Review the source before running it.
+
+## Licence and notices
+
+The project source and original artwork are available under [MIT](LICENSE). Toolchains and Windows components retain their own licences. See [third-party notices](THIRD_PARTY_NOTICES.md) and the [included licence notices](licenses).
+
+ReplayArc is independently developed and is not affiliated with TinyTask or Microsoft. Windows may warn about unsigned executables. Verify the source and build provenance before running one.

@@ -1,0 +1,5 @@
+build/
+qa-native/
+*.obj
+*.res
+*.pdb
