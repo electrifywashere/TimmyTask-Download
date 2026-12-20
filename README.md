@@ -1,16 +1,23 @@
-﻿# TimmyTask
+# DriveCare
 
-Free portable Windows keyboard and mouse automation, with the original compact animated toolbar.
+DriveCare is a Windows desktop interface for checking and optimising local fixed drives. It displays drive space and a readable Windows report.
 
-**[Download TimmyTask.exe and view the comparison](https://electrifywashere.github.io/TimmyTask-Download/)**
+## Build
 
-- Record and replay keyboard and mouse actions.
-- Adjustable speed, repeats, global hotkeys, and a five-recording queue.
-- Compressed recordings and supported TinyTask legacy recording import.
-- No separate installer or Python installation.
+Run `.\build.ps1` on Windows with the .NET Framework compiler available. The executable is written to `build\DriveCare.exe`.
 
-The portable executable contains the third-party licence notices. See [usage terms](LICENSE.txt), [third-party notices](docs/THIRD_PARTY_NOTICES.txt), and [benchmark methodology](docs/BENCHMARK.md).
+## Use
 
-Freeware, not open source; no source code is included in this public distribution repository. The app is independent of TinyTask and Microsoft. Benchmarks are selected same-machine results, not a universal ranking.
+Choose a local drive, then select **Analyze** or **Optimize drive**. Windows requests administrator permission when needed. The app asks for confirmation before starting an operation.
 
-Windows may show a publisher warning for the unsigned EXE. Verify the checksum before running the app.
+Analyze invokes the Windows drive analysis. Optimize uses Windows' media-aware optimisation. DriveCare does not run either operation automatically. Windows may reject unsupported or busy volumes.
+
+The app does not digitally sign its executable. Verify the source and build provenance before sharing it. Keep backups of important data.
+
+The included Windows executable is in `build/DriveCare.exe`. Its SHA-256 is recorded in `SHA256SUMS.txt`. You can also build it from the included source.
+
+DriveCare is released under the MIT License. See `LICENSE`.
+
+## Reference
+
+[Microsoft's defrag command documentation](https://learn.microsoft.com/windows-server/administration/windows-commands/defrag)
